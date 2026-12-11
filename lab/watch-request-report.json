@@ -1,0 +1,862 @@
+{
+  "ok": true,
+  "title": "督办名单固定移动慢网核对验收报告",
+  "generatedAt": "2026-12-11T02:15:00.846Z",
+  "network": {
+    "profile": "tests/browser-profile.js::session(browser,true) 固定移动慢网",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "isMobile": true,
+    "hasTouch": true,
+    "deviceScaleFactor": 1,
+    "cpuThrottlingRate": 3,
+    "latencyMs": 85,
+    "downloadThroughputBytesPerSecond": 230000,
+    "uploadThroughputBytesPerSecond": 90000
+  },
+  "scriptBudget": {
+    "files": [
+      {
+        "path": "/js/case-d94542a7.js",
+        "bytes": 8601,
+        "wire": 8901
+      },
+      {
+        "path": "/js/watch-f80bc9ca.js",
+        "bytes": 6296,
+        "wire": 6596
+      }
+    ],
+    "total": 14897,
+    "limit": 15360,
+    "kiB": 14.548,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "时间线播种到第 39 版",
+      "ok": true,
+      "detail": {
+        "seededRevision": 39
+      }
+    },
+    {
+      "name": "首次可选名单时脚本正文不超过 15 KiB",
+      "ok": true,
+      "detail": {
+        "files": [
+          {
+            "path": "/js/case-d94542a7.js",
+            "bytes": 8601,
+            "wire": 8901
+          },
+          {
+            "path": "/js/watch-f80bc9ca.js",
+            "bytes": 6296,
+            "wire": 6596
+          }
+        ],
+        "total": 14897,
+        "limit": 15360,
+        "kiB": 14.548,
+        "ok": true
+      }
+    },
+    {
+      "name": "关键路径仅含入口与名单壳两个脚本",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/js/case-d94542a7.js",
+          "bytes": 8601,
+          "wire": 8901
+        },
+        {
+          "path": "/js/watch-f80bc9ca.js",
+          "bytes": 6296,
+          "wire": 6596
+        }
+      ]
+    },
+    {
+      "name": "冷开步骤无横向溢出",
+      "ok": true,
+      "detail": {
+        "openOverflow": false
+      }
+    },
+    {
+      "name": "名单可选前未请求证据",
+      "ok": true,
+      "detail": {
+        "evidenceBeforeSelect": []
+      }
+    },
+    {
+      "name": "首屏名单固定四行",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "默认选中 A 班名单",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "冻结时点 C0002 救援追回仍为未发生",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "冻结时点救援已追回仅含冻结前两笔",
+      "ok": true,
+      "detail": {
+        "received": 12200
+      }
+    },
+    {
+      "name": "原交出清单为 4 件且与核对视图原记录逐字一致",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "核对时点表仍为原四个原号且不含新案 C0005",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "C0002 部分追回 2000/5000，依据凭据与计入时点齐备",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "C0001/C0003 整改复查在 610/620 计入完成",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "分母在后续时点保持 4",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "A 名单 CSV 下载文件名与内容同口径",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "已切换到 B 名单",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "A 名单在途明细未覆盖刚切换的 B 名单",
+      "ok": true,
+      "detail": {
+        "staleContexts": 0,
+        "detailPanelHead": "选定案号的原号与证据\n\n选定名单内案号后，再读取原号办理与证据。"
+      }
+    },
+    {
+      "name": "被放慢的旧明细请求确实发出且最终完成",
+      "ok": true,
+      "detail": {
+        "racedEntry": {
+          "method": "GET",
+          "path": "/api/case?id=C0002&list=day-shift-0911&at=620",
+          "type": "fetch",
+          "status": 200,
+          "failed": null
+        }
+      }
+    },
+    {
+      "name": "B 名单保留自己的交出基线（C0001 交出时已闭环）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "选定事项后才取原号，随后才取证据目录",
+      "ok": true,
+      "detail": {
+        "casePath": "/api/case?id=C0003&list=night-shift-0911&at=630",
+        "evidencePath": "/api/evidence?id=C0003&version=37&size=20",
+        "evidenceBeforePick": 0
+      }
+    },
+    {
+      "name": "证据正文仅在主动展开后读取",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "原号链接携带名单与时点",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "B@630 原号页口径与 B 名单一致（C3 整改已在交出前通过，余监督闭环未办）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "原号页面提供返回名单链接且未主动泄露证据正文",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "A@620 原号页面与名单总览同口径呈现完成依据与计入时点",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "B 名单 CSV 导出且保持 B 自己的交出基线与固定四案",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "同日全站总览总数为 5，含新接收 C0005",
+      "ok": true,
+      "detail": {
+        "total": 5
+      }
+    },
+    {
+      "name": "全站总览移动视口无横向溢出",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "移动会话无页面错误",
+      "ok": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "记录的冷开步骤无横向溢出",
+      "ok": true,
+      "detail": {
+        "steps": [
+          {
+            "title": "移动慢网冷开督办名单到首次可选",
+            "overflow": false,
+            "ms": 512
+          }
+        ]
+      }
+    },
+    {
+      "name": "三类请求的范围不变量全部成立",
+      "ok": true,
+      "detail": {
+        "freezeIds": [
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004"
+        ],
+        "checkIds": [
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004"
+        ],
+        "siteIds": [
+          "C0005",
+          "C0004",
+          "C0003",
+          "C0002",
+          "C0001"
+        ],
+        "denominatorConstant": true,
+        "newCaseOnlyOnSite": true,
+        "laterReceiptAbsentAtFreezePoint": true,
+        "csvIds": [
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004"
+        ],
+        "csvMatchesWatch": true
+      }
+    }
+  ],
+  "exports": [
+    {
+      "list": "day-shift-0911",
+      "at": 620,
+      "suggested": "mountain-watch-day-shift-0911.csv",
+      "file": "lab/exports/day-shift-0911-at620.csv",
+      "bytes": 1330
+    },
+    {
+      "list": "night-shift-0911",
+      "at": 630,
+      "suggested": "mountain-watch-night-shift-0911.csv",
+      "file": "lab/exports/night-shift-0911-at630.csv",
+      "bytes": 1164
+    }
+  ],
+  "comparison": {
+    "originalAtFreezeWatch": {
+      "request": {
+        "method": "GET",
+        "path": "/api/watch?name=day-shift-0911&at=560",
+        "type": "fetch",
+        "status": 200,
+        "failed": null
+      },
+      "summary": {
+        "at": 560,
+        "version": 29,
+        "denominator": 4,
+        "ids": [
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004"
+        ],
+        "rescueReceived": 12200
+      }
+    },
+    "originalList": {
+      "request": {
+        "method": "GET",
+        "path": "/api/freeze?name=day-shift-0911",
+        "type": "fetch",
+        "status": 200,
+        "failed": null
+      },
+      "response": {
+        "name": "day-shift-0911",
+        "version": 28,
+        "minute": 560,
+        "count": 4,
+        "ids": [
+          "C0001",
+          "C0002",
+          "C0003",
+          "C0004"
+        ],
+        "fingerprint": "e89164fcb4fcf8e278c0bfe5ecbf56c5122ee85e8f6368d2c19e852cbab59fc2"
+      }
+    },
+    "progressToCheck": {
+      "request": {
+        "method": "GET",
+        "path": "/api/watch?name=day-shift-0911&at=620",
+        "type": "fetch",
+        "status": 200,
+        "failed": null
+      },
+      "response": {
+        "at": 620,
+        "version": 34,
+        "denominator": 4,
+        "rows": [
+          {
+            "id": "C0001",
+            "stage": "review",
+            "complete": true,
+            "states": [
+              {
+                "key": "remedy-verify",
+                "state": "done"
+              }
+            ],
+            "bases": [
+              {
+                "title": "复查通过：雾松岭整改现场复核通过，复查依据 VER-C1-01",
+                "minute": 610
+              }
+            ]
+          },
+          {
+            "id": "C0002",
+            "stage": "remedy",
+            "complete": false,
+            "states": [
+              {
+                "key": "rescue-collect",
+                "state": "partial"
+              },
+              {
+                "key": "remedy-verify",
+                "state": "partial"
+              }
+            ],
+            "bases": [
+              {
+                "title": "救援费用到账凭据 RES-PAY-C2-01 · 2000",
+                "minute": 605
+              }
+            ]
+          },
+          {
+            "id": "C0003",
+            "stage": "review",
+            "complete": true,
+            "states": [
+              {
+                "key": "remedy-verify",
+                "state": "done"
+              }
+            ],
+            "bases": [
+              {
+                "title": "复查通过：冷杉坡整改复查通过，依据 VER-C3-01",
+                "minute": 620
+              }
+            ]
+          },
+          {
+            "id": "C0004",
+            "stage": "dual",
+            "complete": true,
+            "states": [
+              {
+                "key": "rescue-assess",
+                "state": "done"
+              }
+            ],
+            "bases": [
+              {
+                "title": "救援费用核定 3000 · 行动编号 RES-C4-88",
+                "minute": 608
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "complete": 3,
+          "handedComplete": 0,
+          "partial": 1,
+          "open": 1,
+          "obligations": 5,
+          "done": 3,
+          "rescueAssessed": 20200,
+          "rescueReceived": 14200,
+          "fineReceived": 3000
+        }
+      }
+    },
+    "sameDaySiteWide": {
+      "dashboardRequest": {
+        "method": "GET",
+        "path": "/api/dashboard",
+        "type": "fetch",
+        "status": 200,
+        "failed": null
+      },
+      "dashboard": {
+        "total": 5,
+        "minute": 650,
+        "revision": 39,
+        "byStage": [
+          {
+            "id": "signal",
+            "name": "待核线索",
+            "count": 1
+          },
+          {
+            "id": "investigating",
+            "name": "调查中",
+            "count": 0
+          },
+          {
+            "id": "dual",
+            "name": "双项责任待核",
+            "count": 1
+          },
+          {
+            "id": "remedy",
+            "name": "整改跟踪",
+            "count": 1
+          },
+          {
+            "id": "review",
+            "name": "监督复核",
+            "count": 1
+          },
+          {
+            "id": "closed",
+            "name": "已闭环",
+            "count": 1
+          }
+        ]
+      },
+      "searchRequest": {
+        "method": "GET",
+        "path": "/api/search?size=6&after=0",
+        "type": "fetch",
+        "status": 200,
+        "failed": null
+      },
+      "casesIds": [
+        "C0005",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0001"
+      ]
+    },
+    "invariants": {
+      "freezeIds": [
+        "C0001",
+        "C0002",
+        "C0003",
+        "C0004"
+      ],
+      "checkIds": [
+        "C0001",
+        "C0002",
+        "C0003",
+        "C0004"
+      ],
+      "siteIds": [
+        "C0005",
+        "C0004",
+        "C0003",
+        "C0002",
+        "C0001"
+      ],
+      "denominatorConstant": true,
+      "newCaseOnlyOnSite": true,
+      "laterReceiptAbsentAtFreezePoint": true,
+      "csvIds": [
+        "C0001",
+        "C0002",
+        "C0003",
+        "C0004"
+      ],
+      "csvMatchesWatch": true
+    }
+  },
+  "browserRequestLog": [
+    {
+      "method": "GET",
+      "path": "/watch",
+      "type": "document",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "type": "stylesheet",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-d94542a7.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/watch-f80bc9ca.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch-lists",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=day-shift-0911&at=650",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=day-shift-0911&at=560",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/watch-detail-24d61995.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/freeze?name=day-shift-0911",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=day-shift-0911&at=620",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch.csv?name=day-shift-0911&at=620",
+      "type": "document",
+      "status": 200,
+      "failed": null,
+      "download": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/case?id=C0002&list=day-shift-0911&at=620",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=night-shift-0911&at=650",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=night-shift-0911&at=630",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/case?id=C0003&list=night-shift-0911&at=630",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/evidence?id=C0003&version=37&size=20",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/evidence-body?id=C0003&evidence=E0003&version=37",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/case?id=C0003&list=night-shift-0911&at=630",
+      "type": "document",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "type": "stylesheet",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-d94542a7.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-detail-4393876e.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/case?id=C0003&list=night-shift-0911&at=630",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/case?id=C0003&list=day-shift-0911&at=620",
+      "type": "document",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "type": "stylesheet",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-d94542a7.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-detail-4393876e.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/case?id=C0003&list=day-shift-0911&at=620",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/watch?name=night-shift-0911&at=630",
+      "type": "document",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "type": "stylesheet",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-d94542a7.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/watch-f80bc9ca.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch-lists",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch?name=night-shift-0911&at=630",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/watch.csv?name=night-shift-0911&at=630",
+      "type": "document",
+      "status": 200,
+      "failed": null,
+      "download": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "type": "document",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "type": "stylesheet",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/case-d94542a7.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/dashboard-0a9975ae.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/js/search-16b21c69.js",
+      "type": "script",
+      "status": 200,
+      "failed": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/search?size=6&after=0",
+      "type": "fetch",
+      "status": 200,
+      "failed": null
+    }
+  ],
+  "profileSteps": [
+    {
+      "title": "移动慢网冷开督办名单到首次可选",
+      "ms": 512,
+      "overflow": false,
+      "cls": 0,
+      "scripts": {
+        "count": 2,
+        "bytes": 14897,
+        "wire": 15497,
+        "rows": [
+          {
+            "path": "/js/case-d94542a7.js",
+            "bytes": 8601,
+            "wire": 8901,
+            "start": 102,
+            "end": 238
+          },
+          {
+            "path": "/js/watch-f80bc9ca.js",
+            "bytes": 6296,
+            "wire": 6596,
+            "start": 241,
+            "end": 355
+          }
+        ]
+      },
+      "api": {
+        "count": 1,
+        "bytes": 406
+      }
+    }
+  ]
+}

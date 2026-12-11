@@ -7,6 +7,7 @@ import { departments } from "../intake/catalog.js";
 import { openLedger } from "./ledger.js";
 import { attachmentBody, detail, evidencePage, list } from "./projections.js";
 import { dashboard, exportDashboard, published, trend } from "./report.js";
+import { watchLists, watchView, exportWatchCsv } from "./watch.js";
 import { integrity, stageMovement } from "./integrity.js";
 import { search } from "./search.js";
 import { reconcile } from "./reconciliation.js";
@@ -44,6 +45,14 @@ async function body(req) {
 function integerParam(params, name) {
   if (!params.has(name)) return undefined;
   return /^\d+$/.test(params.get(name)) ? Number(params.get(name)) : NaN;
+}
+function asOfView(params, latest, versionState, store) {
+  if (params.has("version")) return { view: versionState, at: null };
+  if (params.has("at")) {
+    const at = number(integerParam(params, "at"), 0, 1440, "核对时点");
+    return { view: store.atMinute(at), at };
+  }
+  return { view: latest, at: null };
 }
 function safePath(path) {
   return /^\/js\/[a-zA-Z0-9_-]+\.js$/.test(path);
@@ -95,7 +104,29 @@ export function createApp(webRoot, dbPath = ":memory:") {
           stages: stageMovement(state),
         });
       if (path === "/api/events") return send(res, { revision: state.revision, events: state.events });
-      if (path === "/api/case") return send(res, detail(state, p.get("id")));
+      if (path === "/api/case") {
+        const { view, at } = asOfView(p, latest, state, store);
+        const data = detail(view, p.get("id"));
+        if (p.get("list")) {
+          const watch = watchView(latest, view, p.get("list"), at);
+          data.watch = { name: watch.name, at: watch.at, version: watch.version, frozen: watch.frozen };
+          data.watchRow = watch.rows.find((row) => row.id === p.get("id")) ?? null;
+        }
+        return send(res, data);
+      }
+      if (path === "/api/watch-lists")
+        return send(res, { lists: watchLists(latest), revision: latest.revision, minute: latest.minute });
+      if (path === "/api/watch" || path === "/api/watch.csv") {
+        const { view, at } = asOfView(p, latest, state, store);
+        const watch = watchView(latest, view, p.get("name"), at);
+        if (path === "/api/watch.csv") {
+          const name = /^[A-Za-z0-9_-]{3,30}$/.test(watch.name) ? watch.name : "watch-list";
+          return send(res, exportWatchCsv(watch), 200, "text/csv", {
+            "Content-Disposition": `attachment; filename="mountain-watch-${name}.csv"`,
+          });
+        }
+        return send(res, watch);
+      }
       if (path === "/api/evidence")
         return send(
           res,
@@ -122,7 +153,7 @@ export function createApp(webRoot, dbPath = ":memory:") {
           "Cache-Control": "public, max-age=31536000, immutable",
         });
       if (path === "/style.css") return send(res, await readFile(join(webRoot, "style.css")), 200, "text/css");
-      assertThat(["/", "/field", "/county", "/rescue", "/oversight", "/case"].includes(path), "path", "没有此页面", 404);
+      assertThat(["/", "/field", "/county", "/rescue", "/oversight", "/watch", "/case"].includes(path), "path", "没有此页面", 404);
       return send(res, await readFile(join(webRoot, "index.html")), 200, "text/html");
     } catch (error) {
       if (res.destroyed) return;

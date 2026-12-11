@@ -104,7 +104,7 @@ export async function show(root, signal) {
     panel(searchButton, searchArea),
     panel(trend, chart),
     panel(open, archive),
-    el("div", { class: "row" }, link("巡护线索", "/field"), link("属地执法", "/county"), link("救援核算", "/rescue"), link("公益监督", "/oversight")),
+    el("div", { class: "row" }, link("督办名单核对", "/watch"), link("巡护线索", "/field"), link("属地执法", "/county"), link("救援核算", "/rescue"), link("公益监督", "/oversight")),
     link("下载当班 CSV", "/api/dashboard.csv?" + query({ version: data.revision })),
   );
   root.replaceChildren(main, feedback);

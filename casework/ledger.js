@@ -30,9 +30,19 @@ export function openLedger(path) {
     assertThat(row, "version", "未保存该案卷版本", 404);
     return JSON.parse(row.body);
   };
+  const allRows = db.prepare("SELECT sequence, body FROM snapshots ORDER BY sequence");
+  const atMinute = (minute) => {
+    let chosen = 0;
+    for (const row of allRows.all()) {
+      if (JSON.parse(row.body).minute <= minute) chosen = row.sequence;
+      else break;
+    }
+    return at(chosen);
+  };
   return {
     current,
     at,
+    atMinute,
     accept(key, raw) {
       operation(key);
       const signature = hash(JSON.stringify(canonical(raw)));
